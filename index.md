@@ -67,6 +67,7 @@
 * [Selenium](Selenium)
 * [Tmux](Tmux)
 * [Vim](Vim)
+* [zsh](Linux/Tools/zsh)
 
  ## Sytem 
 * [snmp](snmp)
