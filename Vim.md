@@ -1,6 +1,44 @@
 # Learn Vim Script the Hard way
 ## Quick Notes:  
 
+ What nowrap does
+
+ :set nowrap only toggles soft/visual wrapping. When a line is longer than the window width:
+
+ - wrap (default): the line is displayed across multiple screen rows, but it's still one line in the buffer.
+ - nowrap: the line is displayed as one row and simply extends past the right edge. No actual changes are made to the text.
+
+ So nowrap never rewrites your buffer — it just stops the display from folding long lines. The line contents stay identical, which is why it looks like "nothing got reformatted."
+
+ To actually reformat text
+
+ If you want hard line breaks at a certain column, use a combination of textwidth and the format operator:
+
+ ```vim
+   :set textwidth=80
+ ```
+
+ Then, on a paragraph (normal mode):
+
+ ```vim
+   gqip     " format the inner paragraph
+ ```
+
+ Or the whole buffer:
+
+ ```vim
+   gggqG
+ ```
+
+ Notes:
+
+ - gq respects textwidth/formatoptions.
+ - gw does the same but keeps the cursor position (gwip).
+ - If nothing happens with gq, check :set formatoptions? — you likely want t present (auto-wrap using textwidth). :set formatoptions+=t.
+
+ So the short answer: nowrap is purely cosmetic (screen display), and the "reformatting" you expected is the job of gq/gw + textwidth.
+
+
 ### Yank a character into a register
 
 #### ✅ 1. Identify the Character Under the Cursor

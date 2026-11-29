@@ -1,16 +1,15 @@
 # The Open Systems Interconnect (OSI) Model
 
 ## OSI / TCP models
-```
-+----------------------+----------------------+----------------------+-------------------------------------------------------------+----------------------------------+-----------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------+
 | Layer Purpose        | OSI Model Layer      | TCP/IP Model Layer   | Protocols Associated with the Layer                         | Encapsulation Produced (PDU)     | Key Linux/Unix Commands                                   |
-+----------------------+----------------------+----------------------+-------------------------------------------------------------+----------------------------------+-----------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Provides network     | 7. Application       | Application          | HTTP, HTTPS, FTP, TFTP, SMTP, POP3, IMAP, DNS, DHCP, SNMP,  | Data / Message                   | curl, wget, ssh, scp, sftp, ftp, telnet, nc (netcat),     |
 | services directly    |                      |                      | Telnet, SSH, NTP, LDAP, SIP, RDP, SMB, TLS/SSL              |                                  | nmap, hostname, hostnamectl                              |
 | to end-user apps;    |                      |                      |                                                             |                                  |                                                           |
 | the interface users  |                      |                      |                                                             |                                  |                                                           |
 | and software see.    |                      |                      |                                                             |                                  |                                                           |
-+----------------------+----------------------+----------------------+-------------------------------------------------------------+----------------------------------+-----------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------+
 | Translates data      | 6. Presentation      | Application          | TLS/SSL, JPEG, GIF, PNG, MPEG, ASCII, EBCDIC, MIME,         | Data / Message                   | openssl (s_client), hexdump, base64, iconv                |
 | between formats;     |                      |                      | Unicode/UTF-8, XDR                                          |                                  |                                                           |
 | handles encryption,  |                      |                      |                                                             |                                  |                                                           |
@@ -23,17 +22,17 @@
 | (sessions) between   |            |             |                                                         |                |                                                          |
 | applications.        |            |             |                                                         |                |                                                          |
 +----------------------+----------------------+----------------------+-------------------------------------------------------------+----------------------------------+-----------------------------------------------------------+
-| Ensures reliable    | 4. Transport         | Transport            | TCP, UDP, SCTP, DCCP, QUIC                                  | Segment (TCP) / Datagram (UDP)   | ss, netstat, nc -zv, lsof -i, telnet <host> <port>        |
-| end-to-end delivery;|                      |                      |                                                             |                                  |                                                           |
-| handles segmentation|                      |                      |                                                             |                                  |                                                           |
-| flow control, error |                      |                      |                                                             |                                  |                                                           |
-| recovery, and ports.|                      |                      |                                                             |                                  |                                                           |
+| Ensures reliable     | 4. Transport | Transport | TCP, UDP, SCTP, DCCP, QUIC | Segment (TCP) / Datagram (UDP) | ss, netstat, nc -zv, lsof -i, telnet <host> <port> |
+| end-to-end delivery; |              |           |                            |                                |                                                    |
+| handles segmentation |              |           |                            |                                |                                                    |
+| flow control, error  |              |           |                            |                                |                                                    |
+| recovery, and ports. |              |           |                            |                                |                                                    |
 +----------------------+----------------------+----------------------+-------------------------------------------------------------+----------------------------------+-----------------------------------------------------------+
-| Routes packets      | 3. Network           | Internet             | IPv4, IPv6, ICMP, ICMPv6, IGMP, IPSec (AH/ESP), GRE,        | Packet                           | ip route, ip addr, route, ping, traceroute, tracepath,    |
-| across networks;    |                      |                      | OSPF, EIGRP, BGP, RIP, ARP*, NAT                            |                                  | mtr, dig, nslookup, host, arping, iptables/nft           |
-| handles logical    |                      |                      |                                                             |                                  |                                                           |
-| addressing (IP) and|                      |                      |                                                             |                                  |                                                           |
-| path selection.    |                      |                      |                                                             |                                  |                                                           |
+| Routes packets      | 3. Network | Internet | IPv4, IPv6, ICMP, ICMPv6, IGMP, IPSec (AH/ESP), GRE, | Packet | ip route, ip addr, route, ping, traceroute, tracepath, |
+| across networks;    |            |          | OSPF, EIGRP, BGP, RIP, ARP*, NAT                     |        | mtr, dig, nslookup, host, arping, iptables/nft         |
+| handles logical     |            |          |                                                      |        |                                                        |
+| addressing (IP) and |            |          |                                                      |        |                                                        |
+| path selection.     |            |          |                                                      |        |                                                        |
 +----------------------+----------------------+----------------------+-------------------------------------------------------------+----------------------------------+-----------------------------------------------------------+
 | Provides node-to-   | 2. Data Link         | Network Access       | Ethernet (802.3), Wi-Fi (802.11), PPP, HDLC, Frame Relay,   | Frame (and Bits at sublayer)     | ip link, ifconfig, arp, ethtool, mii-tool, nmcli dev,     |
 | node delivery on a  |                      | (Link)               | ATM, STP, VTP, LACP, MAC                                    |                                  | tcpdump -e (link-layer view), bridge                     |
@@ -50,35 +49,6 @@
 | signaling, and      |                      |                      |                                                             |                                  |                                                           |
 | bit timing.         |                      |                      |                                                             |                                  |                                                           |
 +----------------------+----------------------+----------------------+-------------------------------------------------------------+----------------------------------+-----------------------------------------------------------+
-  +--------------+-------------+--------------------------+----------------+-----------------------------------------------------------------------+
-  |  OSI         | Protocols   | Protocol Data Unit (PDU) | TCP/IP Model   |  Function                                                             |
-  +--------------+-------------+--------------------------+----------------+-----------------------------------------------------------------------+
-  | Application  | DHCP, DNS   |                          |                | High-level APIs, including resource sharing, remote file access       |
-  |--------------| FTP, HTTP   |                          |                |-----------------------------------------------------------------------|
-  | Presentation | POP, SMTP   |                          |                | Translation of data between a networking service and an application   |
-  |              | SSH, etc    |                          |                | including character encoding, data compression, and encryption        |
-  |              |             |      Data                |                | decryption                                                            |
-  |              |             |                          | Application    |                                                                       |
-  +--------------+             |                          |                +-----------------------------------------------------------------------+
-  | Session      |             |                          |                | Managing communication sessions, i.e. continuous exchage of           |
-  |              |             |                          |                | information in the form of mutiple back-and-forth transmissions       |
-  |              |             |                          |                | between nodes                                                         |
-  |              |             |                          |                |                                                                       |
-  +--------------+------Ports--+--------------------------+----------------+-----------------------------------------------------------------------+
-  | Transport    | TCP   RTP   |      Segments (TCP)      | Transport      | Reliable transmission of data segments between points on a            |
-  |              | UDP         |      Datagrams (UDP)     |                | network, including segmentation, acknowledgement and multiplexing     |
-  +--------------+-------------+--------------------------+----------------+-----------------------------------------------------------------------+
-  | Network      | ICMP, IGMP  |                          | Internet       | Structuring and managing a multi-node network, including addressing   |
-  |              | IP4, IP6    |      Packets             |                | routing and traffic control                                           |
-  +--------------+--------Arp--+--------------------------+----------------+-----------------------------------------------------------------------+
-  | Data Link    | MAC Address |                          |                | Reliable transmission of data frames between two nodes connected by a |
-  |              |             |      Frames              |                | physical layer                                                        |
-  +--------------+-------------+--------------------------+ Network Access +-----------------------------------------------------------------------+
-  | Physical     | Ethernet    |      Bits                | Net. Interface | Transmission and reception of raw bit streams over a physical medium  |
-  |              | Fiber       |                          |                |                                                                       |
-  |              | Wifi        |                          |                |                                                                       |
-  |______________|_____________|__________________________|________________|_______________________________________________________________________|
-```
 
 ## TCP/IP Model
 ```
