@@ -1,4 +1,4 @@
-# HTTP Notes
+HTTP Notes
 
 ## Key Propterties of an HTTP POST Header
 1. `Host`:
